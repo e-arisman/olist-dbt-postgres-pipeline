@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    description: "Data mentah Brazilian E-Commerce Olist di schema raw"
+    database: olist_dw
+    schema: raw
+    tables:
+      - name: orders
+      - name: order_items
+      - name: customers
+      - name: products
+      - name: order_payments

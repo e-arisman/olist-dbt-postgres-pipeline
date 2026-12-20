@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Data pesanan yang sudah distandarisasi dari raw.orders (casting timestamp dan lower/trim order_status)."
+    columns:
+      - name: order_id
+        description: "ID unik pesanan."
+      - name: customer_id
+        description: "ID pelanggan untuk setiap pesanan."
+      - name: order_status
+        description: "Status pesanan dalam format huruf kecil."
+      - name: purchased_at
+        description: "Waktu pembelian pesanan."
+      - name: approved_at
+        description: "Waktu persetujuan pembayaran pesanan."
+      - name: shipped_at
+        description: "Waktu pesanan diserahkan ke kurir."
+      - name: delivered_at
+        description: "Waktu pesanan diterima pelanggan."
+      - name: estimated_delivery_at
+        description: "Estimasi tanggal pengiriman."
+
+  - name: stg_order_items
+    description: "Data item per pesanan dari raw.order_items (casting angka harga, ongkir, dan timestamp batas kirim)."
+    columns:
+      - name: order_id
+        description: "ID pesanan terkait."
+      - name: order_item_id
+        description: "Nomor urut item di dalam satu pesanan."
+      - name: product_id
+        description: "ID produk yang dibeli."
+      - name: seller_id
+        description: "ID penjual."
+      - name: shipping_limit_at
+        description: "Batas waktu pengiriman oleh penjual."
+      - name: price
+        description: "Harga satuan item."
+      - name: freight_value
+        description: "Biaya pengiriman untuk item tersebut."
+
+  - name: stg_customers
+    description: "Data pelanggan dari raw.customers (standarisasi nama kota ke lowercase dan kode provinsi ke uppercase)."
+    columns:
+      - name: customer_id
+        description: "ID unik pelanggan per pesanan."
+      - name: customer_unique_id
+        description: "ID unik pelanggan per individu (lintas pesanan)."
+      - name: customer_zip_code_prefix
+        description: "Prefiks kode pos pelanggan."
+      - name: customer_city
+        description: "Nama kota pelanggan (lowercase)."
+      - name: customer_state
+        description: "Kode negara bagian/provinsi pelanggan (uppercase)."
+
+  - name: stg_products
+    description: "Data produk dari raw.products (perbaikan typo nama kolom dan pengisian kategori kosong menjadi 'unknown')."
+    columns:
+      - name: product_id
+        description: "ID unik produk."
+      - name: product_category_name
+        description: "Nama kategori produk dalam huruf kecil ('unknown' jika kosong)."
+      - name: product_name_length
+        description: "Panjang karakter nama produk."
+      - name: product_description_length
+        description: "Panjang karakter deskripsi produk."
+      - name: product_photos_qty
+        description: "Jumlah foto produk."
+      - name: product_weight_g
+        description: "Berat produk dalam gram."
+      - name: product_length_cm
+        description: "Panjang produk dalam cm."
+      - name: product_height_cm
+        description: "Tinggi produk dalam cm."
+      - name: product_width_cm
+        description: "Lebar produk dalam cm."
+
+  - name: stg_order_payments
+    description: "Data pembayaran pesanan dari raw.order_payments (standarisasi payment_type dan casting nilai pembayaran)."
+    columns:
+      - name: order_id
+        description: "ID pesanan terkait."
+      - name: payment_sequential
+        description: "Urutan metode pembayaran pada pesanan."
+      - name: payment_type
+        description: "Metode pembayaran dalam huruf kecil."
+      - name: payment_installments
+        description: "Jumlah cicilan pembayaran."
+      - name: payment_value
+        description: "Nominal pembayaran."

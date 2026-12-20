@@ -1,0 +1,31 @@
+# Kredensial & environment (WAJIB diabaikan)
+.env
+.env.*
+!.env.example
+profiles.yml
+.dbt/
+
+# Python virtual environment & cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# File data mentah Olist (besar; panduan unduh ada di README)
+raw/*.csv
+raw/*.zip
+
+# Output & log hasil generate DBT
+olist_dbt/target/
+olist_dbt/dbt_packages/
+olist_dbt/logs/
+
+# File sistem & editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+logs/
